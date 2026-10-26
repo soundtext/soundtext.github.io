@@ -8,9 +8,23 @@ export const GUIDE_CATEGORIES: string[] = [
   'WhatsApp Ringtones',
   'Character Voices',
   'Voice Generators',
+  'AI Tools',
 ];
 
 export const GUIDES: GuideMeta[] = [
+  {
+    slug: 'granola-ai-meeting-notes',
+    title: 'Granola: An AI Notepad That Captures Device Audio, Not a Bot',
+    category: 'AI Tools',
+    description:
+      'A practical guide to Granola, an AI notepad that captures device audio instead of joining calls as a bot, including setup, outputs, use cases, and limitations.',
+    listenText:
+      'This guide explains how Granola captures meeting audio at the device level instead of joining the call as a bot, how to set it up on macOS and Windows, what it produces, and what to keep in mind about audio devices, privacy, and transcription.',
+    published: '2026-10-26',
+    updated: '2026-10-26',
+    author: AUTHOR,
+    tags: ['Granola', 'AI Notepad', 'Meeting Notes', 'Zoom', 'Transcription'],
+  },
   {
     slug: 'freetts-voice-names-whatsapp',
     title: 'FreeTTS Voice Names WhatsApp',

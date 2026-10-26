@@ -24,7 +24,8 @@ export interface TTSOptions {
 export type GuideCategory =
   | 'WhatsApp Ringtones'
   | 'Character Voices'
-  | 'Voice Generators';
+  | 'Voice Generators'
+  | 'AI Tools';
 
 export interface GuideMeta {
   slug: string;
