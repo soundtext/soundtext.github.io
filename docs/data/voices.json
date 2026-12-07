@@ -1,0 +1,2436 @@
+{
+  "version": 2,
+  "updated": "2026-12-07",
+  "notes": [
+    "voiceId memakai suara Infinity ElevenLabs (pengganti resmi suara Default yang kedaluwarsa 31 Desember 2026).",
+    "Label gender/usia/aksen disimpulkan dari nama suara. Jalankan `npm run voices:check` untuk mencocokkan dengan data ElevenLabs.",
+    "id = slug halaman /voice/{id}/ dengan pola {nama-suara}-{tipe}. Jangan diubah setelah situs terindeks.",
+    "Preview per bahasa: file src/previews/{bahasa}/{id}.mp3 (dibuat dengan `npm run previews`) otomatis dipakai saat build. Tanpa file itu, tombol putar memakai contoh resmi ElevenLabs lewat /api/preview.",
+    "samples.{bahasa} = kalimat preview (maks 10 kata). Teks tampilan (name, description, tags, intro) berbahasa Inggris karena UI situs berbahasa Inggris.",
+    "subcategories[].hub = true → dibuatkan halaman /voices/{subkategori}/. accents[].hub = true → /accents/{aksen}/."
+  ],
+  "labels": {
+    "gender": {
+      "male": "Male",
+      "female": "Female",
+      "neutral": "Neutral"
+    },
+    "age": {
+      "young": "Young",
+      "middle_aged": "Middle-aged",
+      "old": "Older"
+    }
+  },
+  "languages": [
+    {
+      "code": "id",
+      "slug": "indonesian",
+      "name": "Indonesian",
+      "short": "Indonesian",
+      "htmlLang": "id",
+      "title": "Indonesian AI Voices",
+      "intro": "Hear how every ElevenLabs voice sounds in Indonesian, from news anchors to cartoon characters.",
+      "tips": [
+        "Write numbers as words, e.g. “lima menit”.",
+        "Avoid chat abbreviations like “yg” or “dgn”.",
+        "Commas add short pauses; full stops add longer ones."
+      ]
+    },
+    {
+      "code": "en",
+      "slug": "english",
+      "name": "English",
+      "short": "English",
+      "htmlLang": "en",
+      "title": "English AI Voices",
+      "intro": "Hear every voice in English, with American, British and Australian accents.",
+      "tips": [
+        "Spell out numbers, e.g. “five minutes”.",
+        "Commas add short pauses; full stops add longer ones.",
+        "Exclamation marks make expressive voices sound livelier."
+      ]
+    },
+    {
+      "code": "ms",
+      "slug": "malay",
+      "name": "Malay",
+      "short": "Malay",
+      "htmlLang": "ms",
+      "title": "Malay AI Voices",
+      "intro": "Hear how every ElevenLabs voice sounds in Malay, from news anchors to cartoon characters.",
+      "tips": [
+        "Write numbers as words, e.g. “lima minit”.",
+        "Avoid short forms like “x” for “tak”.",
+        "Commas add short pauses; full stops add longer ones."
+      ]
+    }
+  ],
+  "accents": [
+    {
+      "id": "american",
+      "slug": "american",
+      "name": "American",
+      "hub": true,
+      "title": "American Accent AI Voices",
+      "intro": "Clear, easy American voices, the most common choice for social media and ads."
+    },
+    {
+      "id": "british",
+      "slug": "british",
+      "name": "British",
+      "hub": true,
+      "title": "British Accent AI Voices",
+      "intro": "Polished British voices for news, documentaries, poetry and posh villains."
+    },
+    {
+      "id": "australian",
+      "slug": "australian",
+      "name": "Australian",
+      "hub": true,
+      "title": "Australian Accent AI Voices",
+      "intro": "Easygoing Australian voices for travel vlogs, field reports and dry humor."
+    },
+    {
+      "id": "transatlantic",
+      "slug": "transatlantic",
+      "name": "Transatlantic",
+      "hub": false
+    },
+    {
+      "id": "neutral",
+      "slug": "neutral",
+      "name": "Neutral",
+      "hub": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "professional",
+      "name": "Professional",
+      "color": "cobalt",
+      "description": "Clear and confident voices for business, events and news.",
+      "subcategories": [
+        {
+          "id": "business",
+          "name": "Business"
+        },
+        {
+          "id": "presenter",
+          "name": "Presenter"
+        },
+        {
+          "id": "news-anchor",
+          "name": "News Anchor"
+        }
+      ],
+      "intro": "Polished voices for presentations, event hosting and news, tuned for steady, clean delivery."
+    },
+    {
+      "id": "funny",
+      "name": "Funny",
+      "color": "sun",
+      "description": "Cartoons, comedians and playful characters.",
+      "subcategories": [
+        {
+          "id": "cartoon",
+          "name": "Cartoon"
+        },
+        {
+          "id": "comedian",
+          "name": "Comedian"
+        },
+        {
+          "id": "playful",
+          "name": "Playful"
+        }
+      ],
+      "intro": "Expressive voices for cartoons, stand-up and playful clips, tuned livelier and a little faster."
+    },
+    {
+      "id": "casual",
+      "name": "Casual",
+      "color": "lilac",
+      "description": "Warm and natural, like talking to a friend.",
+      "subcategories": [
+        {
+          "id": "friendly",
+          "name": "Friendly"
+        },
+        {
+          "id": "conversational",
+          "name": "Conversational"
+        }
+      ],
+      "intro": "Relaxed voices for greetings, customer service, voice notes and podcast intros."
+    },
+    {
+      "id": "storytelling",
+      "name": "Storytelling",
+      "color": "ink",
+      "description": "Narrators and dramatic voices for stories and trailers.",
+      "subcategories": [
+        {
+          "id": "narrator",
+          "name": "Narrator"
+        },
+        {
+          "id": "dramatic",
+          "name": "Dramatic"
+        }
+      ],
+      "intro": "Narrators and dramatic voices for bedtime stories, documentaries, poetry and trailers."
+    },
+    {
+      "id": "social-media",
+      "name": "Social Media",
+      "color": "coral",
+      "description": "Fast, catchy voices for TikTok, YouTube and creators.",
+      "subcategories": [
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "hub": true,
+          "title": "TikTok AI Voices",
+          "intro": "Voices for TikTok reviews, POV clips, fun facts and scroll-stopping hooks."
+        },
+        {
+          "id": "youtube",
+          "name": "YouTube",
+          "hub": true,
+          "title": "YouTube AI Voices",
+          "intro": "Voices for channel intros, gadget reviews, travel vlogs and gaming streams."
+        },
+        {
+          "id": "influencer",
+          "name": "Influencer"
+        }
+      ],
+      "intro": "High-energy voices for TikTok, YouTube and Reels, built for the first three seconds."
+    },
+    {
+      "id": "characters",
+      "name": "Characters",
+      "color": "teal",
+      "description": "Robots, villains and fantasy heroes.",
+      "subcategories": [
+        {
+          "id": "robot",
+          "name": "Robot",
+          "hub": true,
+          "title": "Robot AI Voices",
+          "intro": "Flat, precise machine voices for app alerts, game robots and sci-fi clips."
+        },
+        {
+          "id": "villain",
+          "name": "Villain",
+          "hub": true,
+          "title": "Villain AI Voices",
+          "intro": "Villain voices for games, audio drama and horror comedy, from sly schemers to dark lords."
+        },
+        {
+          "id": "fantasy",
+          "name": "Fantasy"
+        }
+      ],
+      "intro": "Character voices for games and stories: robots, villains and fantasy heroes."
+    }
+  ],
+  "voices": [
+    {
+      "id": "eldrin-business",
+      "name": "Calm Boss",
+      "voiceName": "Eldrin",
+      "type": "Business",
+      "category": "professional",
+      "subcategory": "business",
+      "description": "Calm, authoritative British baritone for leadership updates and company messages.",
+      "voiceId": "6WwXjDDEMyNmFG95zycZ",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "authoritative",
+        "calm",
+        "corporate"
+      ],
+      "samples": {
+        "id": "Terima kasih atas kerja keras tim kuartal ini.",
+        "en": "Thank you all for an outstanding quarter of work.",
+        "ms": "Terima kasih atas kerja keras pasukan suku tahun ini."
+      },
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0.05,
+        "speed": 0.98,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "caleb-business",
+      "name": "Sharp Consultant",
+      "voiceName": "Caleb",
+      "type": "Business",
+      "category": "professional",
+      "subcategory": "business",
+      "description": "Clear and measured, like a consultant walking you through the numbers.",
+      "voiceId": "AaOhDHYJ1XLZk74lXhdE",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "clear",
+        "measured",
+        "confident"
+      ],
+      "samples": {
+        "id": "Mari kita lihat angka pertumbuhan bulan ini bersama.",
+        "en": "Let's walk through this month's growth numbers together.",
+        "ms": "Mari kita semak angka pertumbuhan bulan ini bersama-sama."
+      },
+      "settings": {
+        "stability": 0.65,
+        "similarity_boost": 0.75,
+        "style": 0.1,
+        "speed": 0.98,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "lawrence-business",
+      "name": "Pitch Pro",
+      "voiceName": "Lawrence",
+      "type": "Business",
+      "category": "professional",
+      "subcategory": "business",
+      "description": "Energetic and upbeat for startup pitches, product ads and launches.",
+      "voiceId": "ktkP7Nsj67dw2zcplQYt",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "energetic",
+        "upbeat",
+        "ads"
+      ],
+      "samples": {
+        "id": "Produk ini akan mengubah cara Anda bekerja setiap hari.",
+        "en": "This product will change the way you work, every day.",
+        "ms": "Produk ini akan mengubah cara anda bekerja setiap hari."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.3,
+        "speed": 1.05,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "alicia-business",
+      "name": "Front Desk",
+      "voiceName": "Alicia",
+      "type": "Business",
+      "category": "professional",
+      "subcategory": "business",
+      "description": "Polished and polite for phone menus, voicemail and office announcements.",
+      "voiceId": "BFd5oBc2DDna33pSi4Gf",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "neutral",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "polished",
+        "polite",
+        "IVR"
+      ],
+      "samples": {
+        "id": "Selamat datang, panggilan Anda akan segera kami sambungkan.",
+        "en": "Welcome, your call will be connected shortly.",
+        "ms": "Selamat datang, panggilan anda akan disambungkan sebentar lagi."
+      },
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0.05,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "darian-presenter",
+      "name": "Gala Host",
+      "voiceName": "Darian",
+      "type": "Presenter",
+      "category": "professional",
+      "subcategory": "presenter",
+      "description": "Warm and grand for event openings, award nights and gala dinners.",
+      "voiceId": "gOupLcAkjEnguROwi4oS",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "grand",
+        "warm",
+        "events"
+      ],
+      "samples": {
+        "id": "Hadirin sekalian, mari sambut bintang kita malam ini!",
+        "en": "Ladies and gentlemen, please welcome tonight's star!",
+        "ms": "Tuan-tuan dan puan-puan, sila sambut bintang kita malam ini!"
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.35,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "elara-presenter",
+      "name": "Webinar Host",
+      "voiceName": "Elara",
+      "type": "Presenter",
+      "category": "professional",
+      "subcategory": "presenter",
+      "description": "Clear and friendly for webinars, online classes and virtual meetings.",
+      "voiceId": "WQP7cQUF5aAS6Axh5yaa",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "clear",
+        "friendly",
+        "online"
+      ],
+      "samples": {
+        "id": "Selamat datang di sesi hari ini, mari kita mulai.",
+        "en": "Welcome to today's session, let's get started.",
+        "ms": "Selamat datang ke sesi hari ini, mari kita mulakan."
+      },
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.75,
+        "style": 0.15,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "warren-presenter",
+      "name": "Quiz Host",
+      "voiceName": "Warren",
+      "type": "Presenter",
+      "category": "professional",
+      "subcategory": "presenter",
+      "description": "Relaxed but lively, like a TV game show host.",
+      "voiceId": "7QN34D2r3hCNwbOYIeK0",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "lively",
+        "fun",
+        "TV"
+      ],
+      "samples": {
+        "id": "Pertanyaan terakhir, dan hadiahnya sangat besar sekali!",
+        "en": "Final question, and the prize is absolutely huge!",
+        "ms": "Soalan terakhir, dan hadiahnya sangat besar sekali!"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "maisie-presenter",
+      "name": "Friendly Instructor",
+      "voiceName": "Maisie",
+      "type": "Presenter",
+      "category": "professional",
+      "subcategory": "presenter",
+      "description": "Patient and kind for tutorials, online courses and step-by-step guides.",
+      "voiceId": "QtY3JBOUKEB5xzrRfOKc",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "patient",
+        "tutorial",
+        "education"
+      ],
+      "samples": {
+        "id": "Pertama, buka aplikasinya lalu tekan tombol biru.",
+        "en": "First, open the app and tap the blue button.",
+        "ms": "Pertama, buka aplikasi dan tekan butang biru."
+      },
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.75,
+        "style": 0.15,
+        "speed": 0.98,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "finley-news-anchor",
+      "name": "Evening Anchor",
+      "voiceName": "Finley",
+      "type": "News Anchor",
+      "category": "professional",
+      "subcategory": "news-anchor",
+      "description": "Crisp, firm British newsreader with a prime-time feel.",
+      "voiceId": "fnYMz3F5gMEDGMWcH1ex",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "articulate",
+        "firm",
+        "news"
+      ],
+      "samples": {
+        "id": "Selamat malam, berikut berita utama hari ini.",
+        "en": "Good evening, here are tonight's top stories.",
+        "ms": "Selamat malam, inilah tajuk berita utama hari ini."
+      },
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.75,
+        "style": 0.05,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": true
+    },
+    {
+      "id": "alicia-news-anchor",
+      "name": "Breaking News",
+      "voiceName": "Alicia",
+      "type": "News Anchor",
+      "category": "professional",
+      "subcategory": "news-anchor",
+      "description": "Firm and slightly urgent, for news that can’t wait.",
+      "voiceId": "BFd5oBc2DDna33pSi4Gf",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "neutral",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "urgent",
+        "firm",
+        "breaking news"
+      ],
+      "samples": {
+        "id": "Kabar terkini: hujan deras melanda ibu kota sore ini.",
+        "en": "Breaking news: heavy rain floods the capital this afternoon.",
+        "ms": "Berita terkini: hujan lebat melanda ibu kota petang ini."
+      },
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.25,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "talia-news-anchor",
+      "name": "Morning Report",
+      "voiceName": "Talia",
+      "type": "News Anchor",
+      "category": "professional",
+      "subcategory": "news-anchor",
+      "description": "Fresh and warm for morning bulletins, weather and traffic updates.",
+      "voiceId": "OZ0L6eISlOejga3XjDFt",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "fresh",
+        "warm",
+        "weather"
+      ],
+      "samples": {
+        "id": "Selamat pagi, cuaca hari ini cerah berawan.",
+        "en": "Good morning, expect sunshine and a few clouds today.",
+        "ms": "Selamat pagi, cuaca hari ini cerah dan sedikit berawan."
+      },
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.15,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "baxter-news-anchor",
+      "name": "Field Reporter",
+      "voiceName": "Baxter",
+      "type": "News Anchor",
+      "category": "professional",
+      "subcategory": "news-anchor",
+      "description": "Direct Australian delivery, like a live report from the scene.",
+      "voiceId": "jSuBIjxMKhqIfb0wCK1F",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "australian",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "direct",
+        "live",
+        "Australian"
+      ],
+      "samples": {
+        "id": "Saya melaporkan langsung dari lokasi, situasi mulai kondusif.",
+        "en": "Reporting live from the scene, things are calming down.",
+        "ms": "Saya melaporkan secara langsung, keadaan semakin terkawal."
+      },
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.2,
+        "speed": 1.05,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "jade-cartoon",
+      "name": "Cheerful Cartoon",
+      "voiceName": "Jade",
+      "type": "Cartoon",
+      "category": "funny",
+      "subcategory": "cartoon",
+      "description": "Bright and bubbly, like a Saturday-morning cartoon character.",
+      "voiceId": "g7LVvkPWALzPxOQbF6OE",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "high-pitched",
+        "cheerful",
+        "animation"
+      ],
+      "samples": {
+        "id": "Hore! Hari ini kita main ke taman bermain!",
+        "en": "Hooray! Today we're going to the playground!",
+        "ms": "Hore! Hari ini kita pergi ke taman permainan!"
+      },
+      "settings": {
+        "stability": 0.25,
+        "similarity_boost": 0.75,
+        "style": 0.75,
+        "speed": 1.15,
+        "use_speaker_boost": true
+      },
+      "featured": true
+    },
+    {
+      "id": "elowen-cartoon",
+      "name": "Speedy Squirrel",
+      "voiceName": "Elowen",
+      "type": "Cartoon",
+      "category": "funny",
+      "subcategory": "cartoon",
+      "description": "Fast, bouncy and frantic, made for small restless critters.",
+      "voiceId": "dvbL7qkNGZY1IqPGZAjM",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "fast",
+        "bouncy",
+        "hyper"
+      ],
+      "samples": {
+        "id": "Cepat, cepat, kacangnya hampir diambil orang lain!",
+        "en": "Quick, quick, someone's taking all the acorns!",
+        "ms": "Cepat, cepat, kacang itu hampir diambil orang!"
+      },
+      "settings": {
+        "stability": 0.2,
+        "similarity_boost": 0.75,
+        "style": 0.8,
+        "speed": 1.2,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "sawyer-cartoon",
+      "name": "Gentle Giant",
+      "voiceName": "Sawyer",
+      "type": "Cartoon",
+      "category": "funny",
+      "subcategory": "cartoon",
+      "description": "Big, slow and innocent, like a kind-hearted cartoon giant.",
+      "voiceId": "8dEUmyPMdDdK91vboYih",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "big",
+        "slow",
+        "innocent"
+      ],
+      "samples": {
+        "id": "Halo teman kecil, kamu mau jadi temanku?",
+        "en": "Hello little friend, will you be my friend?",
+        "ms": "Hai kawan kecil, awak mahu jadi kawan saya?"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 0.85,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "baxter-comedian",
+      "name": "Deadpan Comic",
+      "voiceName": "Baxter",
+      "type": "Comedian",
+      "category": "funny",
+      "subcategory": "comedian",
+      "description": "Dry stand-up deadpan: flat delivery, big laughs.",
+      "voiceId": "jSuBIjxMKhqIfb0wCK1F",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "australian",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "deadpan",
+        "dry",
+        "stand-up"
+      ],
+      "samples": {
+        "id": "Saya diet sejak pagi. Sekarang sudah jam sembilan.",
+        "en": "I started my diet this morning. It's now nine.",
+        "ms": "Saya mula diet pagi tadi. Sekarang sudah pukul sembilan."
+      },
+      "settings": {
+        "stability": 0.8,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "darian-comedian",
+      "name": "Dad Jokes",
+      "voiceName": "Darian",
+      "type": "Comedian",
+      "category": "funny",
+      "subcategory": "comedian",
+      "description": "Corny jokes delivered with total confidence.",
+      "voiceId": "gOupLcAkjEnguROwi4oS",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "corny",
+        "confident",
+        "puns"
+      ],
+      "samples": {
+        "id": "Hewan apa yang bersaudara? Katak beradik!",
+        "en": "What do you call fake spaghetti? An impasta!",
+        "ms": "Kenapa ikan tak main bola? Takut kena jaring!"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.55,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "maisie-comedian",
+      "name": "Gossip Queen",
+      "voiceName": "Maisie",
+      "type": "Comedian",
+      "category": "funny",
+      "subcategory": "comedian",
+      "description": "Excitable and dramatic, like the friend who always has the latest news.",
+      "voiceId": "QtY3JBOUKEB5xzrRfOKc",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "excitable",
+        "fast",
+        "drama"
+      ],
+      "samples": {
+        "id": "Eh, kamu sudah dengar kabar terbaru belum?",
+        "en": "Wait, have you heard the latest news yet?",
+        "ms": "Eh, awak dah dengar berita terbaru belum?"
+      },
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 1.12,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "eldrin-comedian",
+      "name": "Polite Sarcasm",
+      "voiceName": "Eldrin",
+      "type": "Comedian",
+      "category": "funny",
+      "subcategory": "comedian",
+      "description": "Polite British sarcasm with a sharp edge.",
+      "voiceId": "6WwXjDDEMyNmFG95zycZ",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "sarcastic",
+        "polite",
+        "British"
+      ],
+      "samples": {
+        "id": "Luar biasa, rapat ini benar-benar bisa jadi email.",
+        "en": "Wonderful, this meeting really could have been an email.",
+        "ms": "Hebat, mesyuarat ini memang boleh jadi e-mel sahaja."
+      },
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.75,
+        "style": 0.4,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "warren-playful",
+      "name": "Prankster",
+      "voiceName": "Warren",
+      "type": "Playful",
+      "category": "funny",
+      "subcategory": "playful",
+      "description": "Cheeky and laid-back for light pranks and birthday wishes.",
+      "voiceId": "7QN34D2r3hCNwbOYIeK0",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "cheeky",
+        "relaxed",
+        "birthday"
+      ],
+      "samples": {
+        "id": "Selamat ulang tahun, sekarang kamu resmi makin tua!",
+        "en": "Happy birthday, you are now officially even older!",
+        "ms": "Selamat hari jadi, sekarang awak rasmi makin tua!"
+      },
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "elowen-playful",
+      "name": "Chatterbox",
+      "voiceName": "Elowen",
+      "type": "Playful",
+      "category": "funny",
+      "subcategory": "playful",
+      "description": "Bubbly, quick and full of laughs, with infectious energy.",
+      "voiceId": "dvbL7qkNGZY1IqPGZAjM",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "bubbly",
+        "quick",
+        "energetic"
+      ],
+      "samples": {
+        "id": "Ayo dong, sekali lagi, kali ini pasti berhasil!",
+        "en": "Come on, one more time, this time it'll work!",
+        "ms": "Ayuh, sekali lagi, kali ini pasti berjaya!"
+      },
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.65,
+        "speed": 1.12,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "kaelen-playful",
+      "name": "Young Adventurer",
+      "voiceName": "Kaelen",
+      "type": "Playful",
+      "category": "funny",
+      "subcategory": "playful",
+      "description": "Eager, innocent and a little clumsy.",
+      "voiceId": "10NkTYmU7tSz3Kkl3Lex",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "eager",
+        "innocent",
+        "clumsy"
+      ],
+      "samples": {
+        "id": "Tunggu aku, aku juga mau ikut berpetualang!",
+        "en": "Wait for me, I want to come on the adventure!",
+        "ms": "Tunggu saya, saya pun nak ikut mengembara!"
+      },
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "maisie-friendly",
+      "name": "Friendly Neighbor",
+      "voiceName": "Maisie",
+      "type": "Friendly",
+      "category": "casual",
+      "subcategory": "friendly",
+      "description": "Like a neighbor saying hello over the fence every morning.",
+      "voiceId": "QtY3JBOUKEB5xzrRfOKc",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "friendly",
+        "familiar",
+        "warm"
+      ],
+      "samples": {
+        "id": "Hai, sudah makan belum? Mampir dulu sini.",
+        "en": "Hi there, have you eaten yet? Come on in.",
+        "ms": "Hai, dah makan belum? Singgahlah dulu sini."
+      },
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.2,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "talia-friendly",
+      "name": "Warm Friend",
+      "voiceName": "Talia",
+      "type": "Friendly",
+      "category": "casual",
+      "subcategory": "friendly",
+      "description": "Soft and reassuring, like a friend who really listens.",
+      "voiceId": "OZ0L6eISlOejga3XjDFt",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "soft",
+        "soothing",
+        "empathetic"
+      ],
+      "samples": {
+        "id": "Tenang saja, semuanya akan baik-baik saja kok.",
+        "en": "Don't worry, everything is going to be okay.",
+        "ms": "Jangan risau, semuanya akan baik-baik sahaja."
+      },
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.25,
+        "speed": 0.98,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "eddie-friendly",
+      "name": "Helpful Agent",
+      "voiceName": "Eddie",
+      "type": "Friendly",
+      "category": "casual",
+      "subcategory": "friendly",
+      "description": "Friendly and responsive for customer service messages and chatbots.",
+      "voiceId": "l7kNoIfnJKPg7779LI2t",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "helpful",
+        "responsive",
+        "support"
+      ],
+      "samples": {
+        "id": "Ada yang bisa saya bantu hari ini?",
+        "en": "Hi, how can I help you today?",
+        "ms": "Hai, ada apa-apa yang boleh saya bantu hari ini?"
+      },
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.75,
+        "style": 0.15,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "wyatt-friendly",
+      "name": "Wise Uncle",
+      "voiceName": "Wyatt",
+      "type": "Friendly",
+      "category": "casual",
+      "subcategory": "friendly",
+      "description": "Warm and wise, like an uncle who always has good advice.",
+      "voiceId": "FrS6cKLB1wg4WYgPa9GW",
+      "gender": "male",
+      "age": "old",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "wise",
+        "warm",
+        "advice"
+      ],
+      "samples": {
+        "id": "Pelan-pelan saja, yang penting jangan berhenti melangkah.",
+        "en": "Take it slow, just never stop moving forward.",
+        "ms": "Perlahan-lahan saja, yang penting jangan berhenti melangkah."
+      },
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.2,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "caleb-conversational",
+      "name": "Easy Chat",
+      "voiceName": "Caleb",
+      "type": "Conversational",
+      "category": "casual",
+      "subcategory": "conversational",
+      "description": "Natural and down-to-earth, like a chat over coffee.",
+      "voiceId": "AaOhDHYJ1XLZk74lXhdE",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "natural",
+        "grounded",
+        "chat"
+      ],
+      "samples": {
+        "id": "Jadi begini ceritanya, kemarin saya lupa bawa dompet.",
+        "en": "So here's the thing, I forgot my wallet yesterday.",
+        "ms": "Jadi begini ceritanya, semalam saya terlupa bawa dompet."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.2,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "eddie-conversational",
+      "name": "Podcast Host",
+      "voiceName": "Eddie",
+      "type": "Conversational",
+      "category": "casual",
+      "subcategory": "conversational",
+      "description": "Relaxed and flowing for podcast intros and listener shout-outs.",
+      "voiceId": "l7kNoIfnJKPg7779LI2t",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "flowing",
+        "relaxed",
+        "podcast"
+      ],
+      "samples": {
+        "id": "Halo semua, selamat datang kembali di episode baru.",
+        "en": "Hey everyone, welcome back to a brand new episode.",
+        "ms": "Hai semua, selamat kembali ke episod baharu."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.3,
+        "speed": 1.02,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "jade-conversational",
+      "name": "Voice Note",
+      "voiceName": "Jade",
+      "type": "Conversational",
+      "category": "casual",
+      "subcategory": "conversational",
+      "description": "Light and natural, like a quick voice note from a friend.",
+      "voiceId": "g7LVvkPWALzPxOQbF6OE",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "light",
+        "voice note",
+        "casual"
+      ],
+      "samples": {
+        "id": "Aku sudah di depan, kamu turun sekarang ya.",
+        "en": "I'm outside already, come down now, okay?",
+        "ms": "Saya dah sampai depan, awak turun sekarang ya."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.3,
+        "speed": 1.05,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "baxter-conversational",
+      "name": "Easygoing Aussie",
+      "voiceName": "Baxter",
+      "type": "Conversational",
+      "category": "casual",
+      "subcategory": "conversational",
+      "description": "A relaxed, friendly Australian accent.",
+      "voiceId": "jSuBIjxMKhqIfb0wCK1F",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "australian",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "relaxed",
+        "friendly",
+        "Australian"
+      ],
+      "samples": {
+        "id": "Santai saja, kita masih punya banyak waktu.",
+        "en": "No worries, mate, we've still got plenty of time.",
+        "ms": "Tak apa, kita masih ada banyak masa."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.25,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "sawyer-narrator",
+      "name": "Bedtime Storyteller",
+      "voiceName": "Sawyer",
+      "type": "Narrator",
+      "category": "storytelling",
+      "subcategory": "narrator",
+      "description": "Deep and soothing for bedtime stories.",
+      "voiceId": "8dEUmyPMdDdK91vboYih",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "deep",
+        "soothing",
+        "bedtime"
+      ],
+      "samples": {
+        "id": "Pada suatu malam, bulan turun menyapa sebuah desa.",
+        "en": "One night, the moon came down to greet a village.",
+        "ms": "Pada suatu malam, bulan turun menyapa sebuah kampung."
+      },
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.75,
+        "style": 0.25,
+        "speed": 0.92,
+        "use_speaker_boost": true
+      },
+      "featured": true
+    },
+    {
+      "id": "eldrin-narrator",
+      "name": "Documentary Narrator",
+      "voiceName": "Eldrin",
+      "type": "Narrator",
+      "category": "storytelling",
+      "subcategory": "narrator",
+      "description": "Clear British baritone for nature and history documentaries.",
+      "voiceId": "6WwXjDDEMyNmFG95zycZ",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "clear",
+        "authoritative",
+        "nature"
+      ],
+      "samples": {
+        "id": "Di jantung hutan Kalimantan, kehidupan bermula setiap fajar.",
+        "en": "In the heart of Borneo's forest, life begins at dawn.",
+        "ms": "Di tengah hutan Borneo, kehidupan bermula setiap fajar."
+      },
+      "settings": {
+        "stability": 0.7,
+        "similarity_boost": 0.75,
+        "style": 0.1,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "elara-narrator",
+      "name": "Audiobook Narrator",
+      "voiceName": "Elara",
+      "type": "Narrator",
+      "category": "storytelling",
+      "subcategory": "narrator",
+      "description": "Clear and consistent for audiobooks, articles and serials.",
+      "voiceId": "WQP7cQUF5aAS6Axh5yaa",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "consistent",
+        "clear",
+        "audiobook"
+      ],
+      "samples": {
+        "id": "Bab satu. Semuanya berawal dari sebuah surat.",
+        "en": "Chapter one. It all began with a letter.",
+        "ms": "Bab satu. Semuanya bermula dengan sepucuk surat."
+      },
+      "settings": {
+        "stability": 0.65,
+        "similarity_boost": 0.75,
+        "style": 0.15,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "wyatt-narrator",
+      "name": "Grandpa Stories",
+      "voiceName": "Wyatt",
+      "type": "Narrator",
+      "category": "storytelling",
+      "subcategory": "narrator",
+      "description": "An older, warm voice full of memories.",
+      "voiceId": "FrS6cKLB1wg4WYgPa9GW",
+      "gender": "male",
+      "age": "old",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "older",
+        "warm",
+        "nostalgic"
+      ],
+      "samples": {
+        "id": "Dulu, kakek berjalan kaki sepuluh kilometer ke sekolah.",
+        "en": "Back in my day, I walked ten kilometres to school.",
+        "ms": "Dulu, atuk berjalan kaki sepuluh kilometer ke sekolah."
+      },
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.75,
+        "style": 0.3,
+        "speed": 0.9,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "elowen-narrator",
+      "name": "Modern Explainer",
+      "voiceName": "Elowen",
+      "type": "Narrator",
+      "category": "storytelling",
+      "subcategory": "narrator",
+      "description": "Fresh, modern narration for explainers and educational videos.",
+      "voiceId": "dvbL7qkNGZY1IqPGZAjM",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "fresh",
+        "educational",
+        "explainer"
+      ],
+      "samples": {
+        "id": "Tahukah kamu, otak manusia tidak pernah benar-benar istirahat?",
+        "en": "Did you know your brain never truly rests?",
+        "ms": "Tahukah anda, otak manusia tidak pernah benar-benar berehat?"
+      },
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.75,
+        "style": 0.2,
+        "speed": 1.02,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "darian-dramatic",
+      "name": "Movie Trailer",
+      "voiceName": "Darian",
+      "type": "Dramatic",
+      "category": "storytelling",
+      "subcategory": "dramatic",
+      "description": "Deep and dramatic, like a cinema trailer.",
+      "voiceId": "gOupLcAkjEnguROwi4oS",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "heavy",
+        "epic",
+        "cinematic"
+      ],
+      "samples": {
+        "id": "Di dunia yang hampir runtuh, satu orang berani melawan.",
+        "en": "In a world on the brink, one man fights back.",
+        "ms": "Di dunia yang hampir runtuh, seorang wira bangkit melawan."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 0.88,
+        "use_speaker_boost": true
+      },
+      "featured": true
+    },
+    {
+      "id": "florence-narrator",
+      "name": "Poetry at Dusk",
+      "voiceName": "Florence",
+      "type": "Narrator",
+      "category": "storytelling",
+      "subcategory": "narrator",
+      "description": "Atmospheric and poetic for spoken poetry and quotes.",
+      "voiceId": "22N9cF8z0o7y23njdyaY",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "poetic",
+        "atmospheric",
+        "tender"
+      ],
+      "samples": {
+        "id": "Senja turun perlahan, membawa rindu yang tak terucap.",
+        "en": "Dusk falls slowly, carrying a longing left unsaid.",
+        "ms": "Senja berlabuh perlahan, membawa rindu yang tidak terluah."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "speed": 0.88,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "sawyer-dramatic",
+      "name": "Noir Detective",
+      "voiceName": "Sawyer",
+      "type": "Dramatic",
+      "category": "storytelling",
+      "subcategory": "dramatic",
+      "description": "Moody and mysterious, straight out of a black-and-white detective film.",
+      "voiceId": "8dEUmyPMdDdK91vboYih",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "moody",
+        "mysterious",
+        "noir"
+      ],
+      "samples": {
+        "id": "Hujan belum berhenti ketika dia masuk ke kantorku.",
+        "en": "The rain hadn't stopped when she walked into my office.",
+        "ms": "Hujan belum berhenti ketika dia masuk ke pejabat saya."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "speed": 0.9,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "florence-dramatic",
+      "name": "Tragic Queen",
+      "voiceName": "Florence",
+      "type": "Dramatic",
+      "category": "storytelling",
+      "subcategory": "dramatic",
+      "description": "Emotional and theatrical, like a classic stage drama.",
+      "voiceId": "22N9cF8z0o7y23njdyaY",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "emotional",
+        "theatrical",
+        "classic"
+      ],
+      "samples": {
+        "id": "Mengapa takdir begitu kejam kepada kita berdua?",
+        "en": "Why must fate be so cruel to us both?",
+        "ms": "Mengapakah takdir begitu kejam terhadap kita berdua?"
+      },
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.7,
+        "speed": 0.92,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "callum-dramatic",
+      "name": "Horror Whisper",
+      "voiceName": "Callum",
+      "type": "Dramatic",
+      "category": "storytelling",
+      "subcategory": "dramatic",
+      "description": "Raspy and slow for horror and midnight ghost stories.",
+      "voiceId": "fs2OqxduwXgp9foh2xjK",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "transatlantic",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "raspy",
+        "slow",
+        "horror"
+      ],
+      "samples": {
+        "id": "Jangan menoleh. Dia sudah berdiri di belakangmu.",
+        "en": "Don't turn around. It's already standing behind you.",
+        "ms": "Jangan toleh. Dia sudah berdiri di belakang awak."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.55,
+        "speed": 0.85,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "jade-tiktok",
+      "name": "Must-Buy Review",
+      "voiceName": "Jade",
+      "type": "TikTok",
+      "category": "social-media",
+      "subcategory": "tiktok",
+      "description": "Excited and convincing for product reviews and shopping picks.",
+      "voiceId": "g7LVvkPWALzPxOQbF6OE",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "hyped",
+        "review",
+        "persuasive"
+      ],
+      "samples": {
+        "id": "Sumpah, ini skincare paling worth it yang pernah aku coba!",
+        "en": "Honestly, this is the best skincare I've ever tried!",
+        "ms": "Sumpah, ini skincare paling berbaloi yang pernah saya cuba!"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 1.12,
+        "use_speaker_boost": true
+      },
+      "featured": true
+    },
+    {
+      "id": "warren-tiktok",
+      "name": "Your POV",
+      "voiceName": "Warren",
+      "type": "TikTok",
+      "category": "social-media",
+      "subcategory": "tiktok",
+      "description": "Relaxed and relatable for everyday POV videos.",
+      "voiceId": "7QN34D2r3hCNwbOYIeK0",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "relatable",
+        "relaxed",
+        "POV"
+      ],
+      "samples": {
+        "id": "POV: kamu bilang lima menit lagi, ternyata dua jam.",
+        "en": "POV: you said five more minutes, it's been two hours.",
+        "ms": "POV: awak kata lima minit lagi, rupanya dua jam."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.45,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "elowen-tiktok",
+      "name": "Trend Hook",
+      "voiceName": "Elowen",
+      "type": "TikTok",
+      "category": "social-media",
+      "subcategory": "tiktok",
+      "description": "Fast and punchy for short videos that must hook in three seconds.",
+      "voiceId": "dvbL7qkNGZY1IqPGZAjM",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "fast",
+        "punchy",
+        "hook"
+      ],
+      "samples": {
+        "id": "Tunggu sampai akhir, hasilnya bikin kaget banget!",
+        "en": "Wait until the end, the result is unbelievable!",
+        "ms": "Tunggu sampai habis, hasilnya memang mengejutkan!"
+      },
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.75,
+        "style": 0.65,
+        "speed": 1.18,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "lawrence-tiktok",
+      "name": "Fun Facts",
+      "voiceName": "Lawrence",
+      "type": "TikTok",
+      "category": "social-media",
+      "subcategory": "tiktok",
+      "description": "Upbeat and informative for fun-fact videos.",
+      "voiceId": "ktkP7Nsj67dw2zcplQYt",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "informative",
+        "upbeat",
+        "facts"
+      ],
+      "samples": {
+        "id": "Fakta unik: madu tidak pernah basi, bahkan ribuan tahun.",
+        "en": "Fun fact: honey never spoils, even after thousands of years.",
+        "ms": "Fakta menarik: madu tidak pernah basi, walaupun ribuan tahun."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.45,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "lawrence-youtube",
+      "name": "YouTube Intro",
+      "voiceName": "Lawrence",
+      "type": "YouTube",
+      "category": "social-media",
+      "subcategory": "youtube",
+      "description": "High energy for video intros and subscribe reminders.",
+      "voiceId": "ktkP7Nsj67dw2zcplQYt",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "energetic",
+        "intro",
+        "vlog"
+      ],
+      "samples": {
+        "id": "Halo guys, balik lagi di channel aku!",
+        "en": "What's up guys, welcome back to the channel!",
+        "ms": "Hai semua, kembali lagi di saluran saya!"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.55,
+        "speed": 1.1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "caleb-youtube",
+      "name": "Tech Reviewer",
+      "voiceName": "Caleb",
+      "type": "YouTube",
+      "category": "social-media",
+      "subcategory": "youtube",
+      "description": "Clear and convincing for tech reviews and unboxings.",
+      "voiceId": "AaOhDHYJ1XLZk74lXhdE",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "clear",
+        "tech",
+        "reviews"
+      ],
+      "samples": {
+        "id": "Kamera ponsel ini ternyata jauh lebih tajam dari dugaan.",
+        "en": "This phone camera is way sharper than I expected.",
+        "ms": "Kamera telefon ini jauh lebih tajam daripada jangkaan."
+      },
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.3,
+        "speed": 1.05,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "baxter-youtube",
+      "name": "Travel Vlogger",
+      "voiceName": "Baxter",
+      "type": "YouTube",
+      "category": "social-media",
+      "subcategory": "youtube",
+      "description": "Relaxed and enthusiastic for travel and adventure vlogs.",
+      "voiceId": "jSuBIjxMKhqIfb0wCK1F",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "australian",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "relaxed",
+        "enthusiastic",
+        "travel"
+      ],
+      "samples": {
+        "id": "Pagi ini kita akan mendaki gunung tertinggi di pulau.",
+        "en": "This morning we're climbing the island's highest mountain.",
+        "ms": "Pagi ini kita akan mendaki gunung tertinggi di pulau ini."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.35,
+        "speed": 1.05,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "kaelen-youtube",
+      "name": "Gamer Hype",
+      "voiceName": "Kaelen",
+      "type": "YouTube",
+      "category": "social-media",
+      "subcategory": "youtube",
+      "description": "Loud and hyped, like a live gaming stream.",
+      "voiceId": "10NkTYmU7tSz3Kkl3Lex",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "loud",
+        "hype",
+        "gaming"
+      ],
+      "samples": {
+        "id": "Ayo serang sekarang, musuhnya tinggal satu lagi!",
+        "en": "Push now, there's only one enemy left!",
+        "ms": "Serang sekarang, musuh tinggal seorang saja lagi!"
+      },
+      "settings": {
+        "stability": 0.25,
+        "similarity_boost": 0.75,
+        "style": 0.75,
+        "speed": 1.15,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "talia-influencer",
+      "name": "Beauty Influencer",
+      "voiceName": "Talia",
+      "type": "Influencer",
+      "category": "social-media",
+      "subcategory": "influencer",
+      "description": "Sweet and familiar for makeup tutorials and sponsored posts.",
+      "voiceId": "OZ0L6eISlOejga3XjDFt",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "sweet",
+        "familiar",
+        "beauty"
+      ],
+      "samples": {
+        "id": "Hai cantik, hari ini aku mau spill rahasia glowing!",
+        "en": "Hi gorgeous, today I'm sharing my glow-up secret!",
+        "ms": "Hai cantik, hari ini saya kongsi rahsia kulit berseri!"
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.45,
+        "speed": 1.05,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "darian-influencer",
+      "name": "Motivation Coach",
+      "voiceName": "Darian",
+      "type": "Influencer",
+      "category": "social-media",
+      "subcategory": "influencer",
+      "description": "Fiery and firm for motivational clips and morning quotes.",
+      "voiceId": "gOupLcAkjEnguROwi4oS",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "fiery",
+        "firm",
+        "motivation"
+      ],
+      "samples": {
+        "id": "Mimpi besar tidak akan menunggu, mulailah hari ini!",
+        "en": "Big dreams won't wait, start today!",
+        "ms": "Impian besar tidak akan menunggu, mulakan hari ini!"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "alicia-influencer",
+      "name": "Lifestyle Chic",
+      "voiceName": "Alicia",
+      "type": "Influencer",
+      "category": "social-media",
+      "subcategory": "influencer",
+      "description": "Elegant and classy for lifestyle and aesthetic content.",
+      "voiceId": "BFd5oBc2DDna33pSi4Gf",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "neutral",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "elegant",
+        "classy",
+        "lifestyle"
+      ],
+      "samples": {
+        "id": "Pagi yang tenang dimulai dengan secangkir kopi favorit.",
+        "en": "A calm morning starts with my favourite cup of coffee.",
+        "ms": "Pagi yang tenang bermula dengan secawan kopi kegemaran."
+      },
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.4,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "maisie-influencer",
+      "name": "Food Vlogger",
+      "voiceName": "Maisie",
+      "type": "Influencer",
+      "category": "social-media",
+      "subcategory": "influencer",
+      "description": "Enthusiastic and mouth-watering for food reviews.",
+      "voiceId": "QtY3JBOUKEB5xzrRfOKc",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "enthusiastic",
+        "food",
+        "tasty"
+      ],
+      "samples": {
+        "id": "Ya ampun, kuahnya gurih banget, wajib coba!",
+        "en": "Oh my goodness, this broth is incredible, must try!",
+        "ms": "Ya ampun, kuahnya sedap gila, wajib cuba!"
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.55,
+        "speed": 1.08,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "lawrence-robot",
+      "name": "Unit R-10",
+      "voiceName": "Lawrence",
+      "type": "Robot",
+      "category": "characters",
+      "subcategory": "robot",
+      "description": "Flat, precise and almost emotionless, like a computer at work.",
+      "voiceId": "ktkP7Nsj67dw2zcplQYt",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "flat",
+        "precise",
+        "machine"
+      ],
+      "samples": {
+        "id": "Sistem aktif. Semua perintah telah diterima.",
+        "en": "System online. All commands have been received.",
+        "ms": "Sistem aktif. Semua arahan telah diterima."
+      },
+      "settings": {
+        "stability": 1,
+        "similarity_boost": 0.9,
+        "style": 0,
+        "speed": 0.9,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "elara-robot",
+      "name": "AI Assistant",
+      "voiceName": "Elara",
+      "type": "Robot",
+      "category": "characters",
+      "subcategory": "robot",
+      "description": "A polite, tidy and always consistent virtual assistant.",
+      "voiceId": "WQP7cQUF5aAS6Axh5yaa",
+      "gender": "female",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "polite",
+        "consistent",
+        "assistant"
+      ],
+      "samples": {
+        "id": "Pengingat: rapat Anda dimulai dalam lima menit.",
+        "en": "Reminder: your meeting starts in five minutes.",
+        "ms": "Peringatan: mesyuarat anda bermula dalam lima minit."
+      },
+      "settings": {
+        "stability": 0.95,
+        "similarity_boost": 0.9,
+        "style": 0,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "wyatt-robot",
+      "name": "Old Android",
+      "voiceName": "Wyatt",
+      "type": "Robot",
+      "category": "characters",
+      "subcategory": "robot",
+      "description": "Slow and heavy, like an old machine still on duty.",
+      "voiceId": "FrS6cKLB1wg4WYgPa9GW",
+      "gender": "male",
+      "age": "old",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "slow",
+        "heavy",
+        "vintage"
+      ],
+      "samples": {
+        "id": "Memuat data. Harap tunggu. Seratus persen selesai.",
+        "en": "Loading data. Please wait. One hundred percent complete.",
+        "ms": "Memuatkan data. Sila tunggu. Seratus peratus selesai."
+      },
+      "settings": {
+        "stability": 1,
+        "similarity_boost": 0.9,
+        "style": 0,
+        "speed": 0.8,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "callum-villain",
+      "name": "The Schemer",
+      "voiceName": "Callum",
+      "type": "Villain",
+      "category": "characters",
+      "subcategory": "villain",
+      "description": "Raspy, slick and cunning, always one step ahead.",
+      "voiceId": "fs2OqxduwXgp9foh2xjK",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "transatlantic",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "raspy",
+        "slick",
+        "cunning"
+      ],
+      "samples": {
+        "id": "Kau pikir bisa lolos semudah itu? Lucu sekali.",
+        "en": "You thought you could escape that easily? How amusing.",
+        "ms": "Kau fikir boleh lepas semudah itu? Lucu sekali."
+      },
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.65,
+        "speed": 0.95,
+        "use_speaker_boost": true
+      },
+      "featured": true
+    },
+    {
+      "id": "sawyer-villain",
+      "name": "Dark Lord",
+      "voiceName": "Sawyer",
+      "type": "Villain",
+      "category": "characters",
+      "subcategory": "villain",
+      "description": "Deep, slow and menacing, like the final boss atop the tower.",
+      "voiceId": "8dEUmyPMdDdK91vboYih",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "deep",
+        "menacing",
+        "epic"
+      ],
+      "samples": {
+        "id": "Seluruh kerajaan ini akan tunduk di bawah kakiku.",
+        "en": "This entire kingdom will bow beneath my feet.",
+        "ms": "Seluruh kerajaan ini akan tunduk di bawah telapak kakiku."
+      },
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 0.82,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "eldrin-villain",
+      "name": "Evil Aristocrat",
+      "voiceName": "Eldrin",
+      "type": "Villain",
+      "category": "characters",
+      "subcategory": "villain",
+      "description": "A cold British aristocrat who looks down on everyone.",
+      "voiceId": "6WwXjDDEMyNmFG95zycZ",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "cold",
+        "aristocratic",
+        "condescending"
+      ],
+      "samples": {
+        "id": "Betapa menyedihkan. Kalian benar-benar mengira bisa menang?",
+        "en": "How pathetic. Did you truly believe you could win?",
+        "ms": "Sungguh menyedihkan. Kamu benar-benar fikir boleh menang?"
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.6,
+        "speed": 0.9,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "kaelen-fantasy",
+      "name": "Young Knight",
+      "voiceName": "Kaelen",
+      "type": "Fantasy",
+      "category": "characters",
+      "subcategory": "fantasy",
+      "description": "A brave young warrior, still a little unsure.",
+      "voiceId": "10NkTYmU7tSz3Kkl3Lex",
+      "gender": "male",
+      "age": "young",
+      "accent": "american",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "brave",
+        "young",
+        "warrior"
+      ],
+      "samples": {
+        "id": "Demi kerajaan, aku akan menjaga gerbang ini!",
+        "en": "For the kingdom, I will guard this gate!",
+        "ms": "Demi kerajaan, aku akan menjaga pintu gerbang ini!"
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "florence-fantasy",
+      "name": "Forest Witch",
+      "voiceName": "Florence",
+      "type": "Fantasy",
+      "category": "characters",
+      "subcategory": "fantasy",
+      "description": "Mysterious and gentle, like the witch guarding an ancient forest.",
+      "voiceId": "22N9cF8z0o7y23njdyaY",
+      "gender": "female",
+      "age": "middle_aged",
+      "accent": "british",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "mysterious",
+        "gentle",
+        "magical"
+      ],
+      "samples": {
+        "id": "Ramuan ini akan membuka jalan menuju dunia lain.",
+        "en": "This potion will open the path to another world.",
+        "ms": "Ramuan ini akan membuka jalan ke dunia lain."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.55,
+        "speed": 0.9,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    },
+    {
+      "id": "callum-fantasy",
+      "name": "Dragon Hunter",
+      "voiceName": "Callum",
+      "type": "Fantasy",
+      "category": "characters",
+      "subcategory": "fantasy",
+      "description": "A raspy adventurer who has met too many dragons.",
+      "voiceId": "fs2OqxduwXgp9foh2xjK",
+      "gender": "male",
+      "age": "middle_aged",
+      "accent": "transatlantic",
+      "languages": [
+        "id",
+        "en",
+        "ms"
+      ],
+      "tags": [
+        "raspy",
+        "adventurer",
+        "veteran"
+      ],
+      "samples": {
+        "id": "Naga itu tidur, jadi jangan ada yang bersuara.",
+        "en": "The dragon is sleeping, so nobody make a sound.",
+        "ms": "Naga itu sedang tidur, jadi jangan bersuara."
+      },
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "speed": 1,
+        "use_speaker_boost": true
+      },
+      "featured": false
+    }
+  ]
+}

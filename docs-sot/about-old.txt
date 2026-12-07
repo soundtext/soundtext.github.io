@@ -1,0 +1,54 @@
+About Sound of Text
+Free, private text-to-speech for phones and browsers.
+
+Maintained by Appz · Last updated September 11, 2026
+
+What it is
+Sound of Text is a free text-to-speech tool that turns written text into spoken audio directly in your browser. Type or paste a passage, choose a voice, adjust the speed and pitch, then press Speak. There is no account to create, no file to upload, and no character paywall. It is built for creators, language learners, students, and anyone who simply wants to hear text read out loud on a phone or a computer.
+
+Our story
+Sound of Text was inspired by the original open-source Sound of Text project and the community around Soundtext.org, created by NC Pierson. We credit that work openly; it is where the idea of a simple, free text-to-speech page began. We are not that project and we do not claim to own it.
+
+This website and the Sound of Text Com Android app are maintained independently by Appz. The two are one product line: the app extends what the website does. Where the original project was a single purpose-built page, we focus on keeping the browser tool fast and private while the Android app adds translation, bulk import, and audio merging for heavier work.
+
+What you can do here
+Browser studio
+Choose from the voices installed on your device
+Adjust rate, pitch, and volume
+Play, pause, resume, and stop
+Follow along with word-by-word highlighting
+Nothing you type is uploaded to a server
+Android app: Sound of Text Com
+50+ languages with 1-step auto-translation
+Merge several clips into one audio file
+Local history of your recent conversions
+Bulk text import and save-to-device export
+How it works and what we collect
+Speech in the browser is produced on your device through the Web Speech API. When you press Speak, your browser asks the operating system for an installed voice and synthesizes the audio locally. Your text is not sent to us and is not stored on a server. We do not require an account, an email address, or a login. The only data involved is what your browser and any third-party assets on the page technically process. This is explained in detail in our Privacy Policy.
+
+Available voices depend on your operating system and browser, not on a fixed list. On a phone you may see a handful of voices; on a desktop you may see dozens.
+
+Our principles
+Free first
+No paywall around basic conversion. Ever.
+
+Private by default
+On-device speech; no account and no upload of your text.
+
+Instant
+Speed is the feature: type, convert, done.
+
+Accessible
+Plain language, mobile-first, works on low-end devices.
+
+Honest
+We describe only what the tool actually does.
+
+Team and contact
+Sound of Text is published and developed by Appz. If something is broken, unclear, or you have a suggestion, we would like to hear about it.
+
+dev@appz.se
+help.appz.se
+Credited lineage: the original Sound of Text project by NC Pierson and the Soundtext.org community. We thank them for the foundation this work builds on.
+
+https://play.google.com/store/apps/details?id=com.karinov.soundoftext

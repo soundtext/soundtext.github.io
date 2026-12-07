@@ -1,0 +1,18 @@
+{
+  "siteName": "Voice10",
+  "brandName": "Sound of Text",
+  "publisher": "Appz",
+  "contactEmail": "dev@appz.se",
+  "helpUrl": "https://help.appz.se",
+  "androidAppName": "Sound of Text Com",
+  "androidAppUrl": "https://play.google.com/store/apps/details?id=com.karinov.soundoftext",
+  "siteUrl": "https://soundtext.github.io",
+  "apiBaseUrl": "https://voice10.vercel.app",
+  "turnstileSiteKey": "",
+  "adsenseClient": "ca-pub-9340211986472309",
+  "maxWords": 5,
+  "maxChars": 150,
+  "dailyLimit": 5,
+  "resetLabel": "midnight WIB (UTC+7)",
+  "brandNote": "Audio generated with ElevenLabs. Sound of Text is maintained independently by Appz and is not affiliated with ElevenLabs."
+}
