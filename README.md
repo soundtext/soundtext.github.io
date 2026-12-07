@@ -62,6 +62,8 @@ Butuh: akun GitHub, akun Vercel, akun ElevenLabs **berbayar** (Starter atau lebi
 Buat repo baru (mis. `voice10`), lalu upload seluruh isi folder ini. Jangan upload file `.env`.
 
 ### 2. Deploy backend ke Vercel
+> Deployment Vercel di sini **hanya backend API** (tanpa frontend): `vercel.json` menghasilkan output statis kosong (hanya `robots.txt` `Disallow: /`), jadi semua halaman non-API mengembalikan **404**. Frontend tetap disajikan dari GitHub Pages.
+
 1. Buka vercel.com → **Add New → Project** → import repo `voice10`. Framework preset: **Other**. Biarkan build command dan output dari `vercel.json`.
 2. **Settings → Environment Variables**, isi:
 
@@ -267,6 +269,6 @@ Jika `ELEVENLABS_API_KEY` sudah terpasang sebagai environment variable Windows/s
 | "No Indonesian sample yet. Playing the original ElevenLabs sample instead." | File `src/previews/id/…` belum ada. Jalankan `npm run previews` lalu build ulang |
 | "This sample is not available right now." | Cek `/api/preview?voice=finley-news-anchor`, atau buat preview statis dengan `npm run previews` |
 
-Salinan situs di domain Vercel diberi header `noindex` agar tidak bersaing dengan GitHub Pages di Google.
+Domain Vercel hanya menjalankan API: halaman non-API (termasuk `/`) mengembalikan 404 dan `robots.txt` disallow, jadi tidak ada salinan situs yang bersaing dengan GitHub Pages di Google.
 
 Font: font sistem (Segoe UI, San Francisco, Roboto, dst.), tanpa file font yang diunduh. Folder `src/assets/fonts/` tidak dipakai lagi dan boleh dihapus.

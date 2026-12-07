@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/build.mjs",
-  "outputDirectory": "docs",
+  "buildCommand": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/robots.txt','User-agent: *\\nDisallow: /\\n')\"",
+  "outputDirectory": "dist",
   "functions": {
     "api/*.js": { "maxDuration": 30 }
   },
@@ -11,12 +11,6 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    },
-    {
-      "source": "/((?!api/).*)",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     }
   ]
