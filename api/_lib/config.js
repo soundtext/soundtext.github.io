@@ -35,12 +35,6 @@ function getConfig() {
 
     allowedOrigins: list('ALLOWED_ORIGINS'),
 
-    // Cloudflare Turnstile (verifikasi bahwa request datang dari browser asli di situs Anda).
-    // Aktif bila TURNSTILE_SECRET_KEY diisi. Hostname default diambil dari ALLOWED_ORIGINS.
-    turnstileSecret: process.env.TURNSTILE_SECRET_KEY || '',
-    turnstileHostnames: list('TURNSTILE_HOSTNAMES').length
-      ? list('TURNSTILE_HOSTNAMES')
-      : list('ALLOWED_ORIGINS').filter((o) => o !== '*').map((o) => { try { return new URL(o).hostname; } catch (_) { return ''; } }).filter(Boolean),
     ipSalt: process.env.IP_HASH_SALT || 'voice10-default-salt-change-me',
 
     redisUrl: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '',

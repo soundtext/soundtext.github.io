@@ -39,7 +39,7 @@ async function call(handler, opts) {
 function resetEnv(extra = {}) {
   for (const k of ['ELEVENLABS_API_KEY', 'MOCK_TTS', 'ALLOWED_ORIGINS', 'DAILY_LIMIT', 'BURST_LIMIT_PER_MINUTE',
     'GLOBAL_DAILY_LIMIT', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_URL', 'KV_REST_API_TOKEN',
-    'TURNSTILE_SECRET_KEY', 'TURNSTILE_HOSTNAMES', 'MAX_WORDS', 'MAX_CHARS']) delete process.env[k];
+    'MAX_WORDS', 'MAX_CHARS']) delete process.env[k];
   Object.assign(process.env, { ELEVENLABS_API_KEY: 'test-key', BURST_LIMIT_PER_MINUTE: '100', ...extra });
 }
 
@@ -254,69 +254,4 @@ test('preview: suara Voice Library dicari di shared-voices dengan nama suaranya'
 test('Content-Type bukan JSON → 415', async () => {
   const res = await call(generate, { body: { voice: voice.id, text: 'halo' }, headers: { 'content-type': 'text/plain' } });
   assert.equal(res.statusCode, 415);
-});
-
-// ---------- Cloudflare Turnstile ----------
-function mockTurnstileAndTts(verifyResult) {
-  const calls = { verify: [], tts: 0 };
-  globalThis.fetch = async (url, init = {}) => {
-    url = String(url);
-    if (url.startsWith('https://challenges.cloudflare.com/turnstile/v0/siteverify')) {
-      calls.verify.push(Object.fromEntries(new URLSearchParams(String(init.body))));
-      if (verifyResult === 'down') throw new TypeError('fetch failed');
-      return new Response(JSON.stringify(verifyResult), { status: 200 });
-    }
-    calls.tts++;
-    return new Response(Buffer.from('ID3'), { status: 200, headers: { 'Content-Type': 'audio/mpeg' } });
-  };
-  return calls;
-}
-const TS_ENV = { TURNSTILE_SECRET_KEY: '0x4AAAAAAAreal-secret', ALLOWED_ORIGINS: 'https://saya.github.io' };
-const ORIGIN = { origin: 'https://saya.github.io' };
-
-test('Turnstile aktif: tanpa token → 403, ElevenLabs tidak dipanggil', async () => {
-  resetEnv(TS_ENV);
-  const calls = mockTurnstileAndTts({ success: true, hostname: 'saya.github.io', action: 'generate' });
-  const res = await call(generate, { headers: ORIGIN, body: { voice: voice.id, text: 'halo' } });
-  assert.equal(res.statusCode, 403);
-  assert.equal(res.json().error.code, 'BOT_CHECK_FAILED');
-  assert.equal(calls.tts, 0);
-});
-
-test('Turnstile aktif: token valid dari hostname benar → 200, secret & IP dikirim ke Siteverify', async () => {
-  resetEnv(TS_ENV);
-  const calls = mockTurnstileAndTts({ success: true, hostname: 'saya.github.io', action: 'generate' });
-  const res = await call(generate, { ip: '198.51.100.7', headers: ORIGIN, body: { voice: voice.id, text: 'halo', turnstileToken: 'tok-123' } });
-  assert.equal(res.statusCode, 200);
-  assert.equal(calls.verify[0].secret, '0x4AAAAAAAreal-secret');
-  assert.equal(calls.verify[0].response, 'tok-123');
-  assert.equal(calls.verify[0].remoteip, '198.51.100.7');
-  assert.equal(calls.tts, 1);
-});
-
-test('Turnstile: token dari hostname lain → 403', async () => {
-  resetEnv(TS_ENV);
-  const calls = mockTurnstileAndTts({ success: true, hostname: 'situs-lain.com', action: 'generate' });
-  const res = await call(generate, { headers: ORIGIN, body: { voice: voice.id, text: 'halo', turnstileToken: 'tok' } });
-  assert.equal(res.statusCode, 403);
-  assert.equal(calls.tts, 0);
-});
-
-test('Turnstile: token ditolak Cloudflare (palsu/kedaluwarsa/dipakai ulang) → 403', async () => {
-  resetEnv(TS_ENV);
-  mockTurnstileAndTts({ success: false, 'error-codes': ['timeout-or-duplicate'] });
-  const res = await call(generate, { headers: ORIGIN, body: { voice: voice.id, text: 'halo', turnstileToken: 'lama' } });
-  assert.equal(res.statusCode, 403);
-});
-
-test('Turnstile: Siteverify tidak bisa dihubungi → 503 (fail closed), kuota tidak terpakai', async () => {
-  resetEnv(TS_ENV);
-  mockTurnstileAndTts('down');
-  const ip = '198.51.100.9';
-  const res = await call(generate, { ip, headers: ORIGIN, body: { voice: voice.id, text: 'halo', turnstileToken: 'tok' } });
-  assert.equal(res.statusCode, 503);
-  assert.equal(res.json().error.code, 'BOT_CHECK_UNAVAILABLE');
-  globalThis.fetch = realFetch;
-  const q = await call(quota, { method: 'GET', url: '/api/quota', ip });
-  assert.equal(q.json().remaining, 5);
 });

@@ -2,7 +2,6 @@
 export default {
   siteName: 'Voice10',
   apiBaseUrl: '',
-  turnstileSiteKey: '',
   maxWords: 5,
   maxChars: 150,
   dailyLimit: 10,

@@ -41,7 +41,6 @@ class ApiError extends Error {
 
 function errorMessage(err) {
   if (err && err.name === 'AbortError') return 'The server took too long to respond. Please try again.';
-  if (err && /^turnstile-/.test(err.message || '')) return 'The security check did not finish. Check your connection, allow scripts for this site and try again.';
   if (!(err instanceof ApiError)) return 'Could not reach the server. Check your internet connection and try again.';
   const { code, retryAfter } = err.info;
   switch (code) {
@@ -59,8 +58,6 @@ function errorMessage(err) {
     case 'UPSTREAM_BUSY': return 'The voice service is busy. Please try again in a moment.';
     case 'TIMEOUT': return 'The voice service took too long. Please try again.';
     case 'UPSTREAM_REJECTED': return 'This text could not be processed. Change it and try again.';
-    case 'BOT_CHECK_FAILED': return 'The security check failed. Reload the page and try again.';
-    case 'BOT_CHECK_UNAVAILABLE': return 'The security check is unavailable. Please try again in a moment.';
     case 'RATE_LIMIT_UNAVAILABLE': return 'Your quota cannot be checked right now. Please try again in a moment.';
     default: return 'Audio could not be generated. Please try again.';
   }
@@ -80,49 +77,6 @@ function toast(msg) {
   el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
-}
-
-/* ---------------- Cloudflare Turnstile (anti-bot) ---------------- */
-// Aktif bila turnstileSiteKey diisi. Widget tidak terlihat kecuali Cloudflare butuh interaksi.
-const TS_KEY = CONFIG.turnstileSiteKey || '';
-const ts = { loading: null, widgetId: null, pending: null };
-
-function loadTurnstile() {
-  if (ts.loading) return ts.loading;
-  ts.loading = new Promise((resolve, reject) => {
-    window.__voice10TsLoaded = () => resolve(window.turnstile);
-    const s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__voice10TsLoaded';
-    s.async = true;
-    s.onerror = () => { ts.loading = null; reject(new Error('turnstile-load')); };
-    document.head.append(s);
-  });
-  return ts.loading;
-}
-
-async function getTurnstileToken(container) {
-  const turnstile = await loadTurnstile();
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => { ts.pending = null; reject(new Error('turnstile-timeout')); }, 90000);
-    ts.pending = {
-      resolve: (t) => { clearTimeout(timer); resolve(t); },
-      reject: (e) => { clearTimeout(timer); reject(e); },
-    };
-    if (ts.widgetId === null) {
-      ts.widgetId = turnstile.render(container, {
-        sitekey: TS_KEY,
-        action: 'generate',
-        execution: 'execute',
-        appearance: 'interaction-only',
-        theme: 'light',
-        callback: (token) => { const p = ts.pending; ts.pending = null; if (p) p.resolve(token); },
-        'error-callback': (code) => { const p = ts.pending; ts.pending = null; if (p) p.reject(new Error(`turnstile-${code}`)); return true; },
-      });
-    } else {
-      turnstile.reset(ts.widgetId);
-    }
-    turnstile.execute(container);
-  });
 }
 
 /* ---------------- bahasa contoh (Indonesia / Inggris / Melayu) ---------------- */
@@ -249,7 +203,6 @@ function initStudio(el) {
   const audio = el.querySelector('[data-audio]');
   const dl = el.querySelector('[data-download]');
   const historyEl = el.querySelector('[data-history]');
-  const tsBox = el.querySelector('[data-turnstile]');
 
   // Satu halaman = satu suara: form tidak punya pilihan suara, jadi voiceId/voiceLabel tetap.
   // Form juga tidak punya teks bawaan: pengunjung harus mengetik sendiri (tanpa placeholder contoh).
@@ -285,7 +238,6 @@ function initStudio(el) {
   input.addEventListener('drop', blockPaste);
 
   input.addEventListener('input', () => { render(); if (statusEl.classList.contains('is-error')) setStatus(''); });
-  if (TS_KEY) input.addEventListener('focus', () => loadTurnstile().catch(() => {}), { once: true });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
@@ -344,18 +296,12 @@ function initStudio(el) {
 
     let timer;
     try {
-      let turnstileToken;
-      if (TS_KEY) {
-        setStatus('Running a quick security check…');
-        turnstileToken = await getTurnstileToken(tsBox);
-        setStatus(`Generating with ${voiceLabel}…`);
-      }
       const ctrl = new AbortController();
       timer = setTimeout(() => ctrl.abort(), 45000);
       const res = await fetch(apiUrl('/api/generate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ voice: voiceId, text: state.text, turnstileToken }),
+        body: JSON.stringify({ voice: voiceId, text: state.text }),
         signal: ctrl.signal,
       });
       const remaining = res.headers.get('X-Quota-Remaining');

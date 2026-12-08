@@ -47,7 +47,7 @@ voice10/
 ├── src/previews/             MP3 preview statis per bahasa: {id|en|ms}/{suara}.mp3 (lihat npm run previews)
 ├── scripts/                  build, dev server, cek & cari suara, generate preview
 ├── docs/                     ← HASIL BUILD (yang disajikan GitHub Pages)
-├── tests/api.test.mjs        24 tes backend
+├── tests/api.test.mjs        19 tes backend
 ├── vercel.json
 └── .github/workflows/pages.yml
 ```
@@ -74,7 +74,6 @@ Buat repo baru (mis. `voice10`), lalu upload seluruh isi folder ini. Jangan uplo
    | `IP_HASH_SALT` | String acak panjang (mis. hasil `openssl rand -hex 32`) |
    | `DAILY_LIMIT` | `5` |
    | `GLOBAL_DAILY_LIMIT` | Batas total generate per hari untuk seluruh situs (lihat *Biaya*) |
-   | `TURNSTILE_SECRET_KEY` | Secret key widget Cloudflare Turnstile (lihat *Keamanan untuk repo publik*) |
 
    Centang hanya environment **Production** untuk semua variabel rahasia, supaya deployment preview dari branch lain tidak bisa memakai kredit Anda.
 
@@ -87,8 +86,7 @@ Edit `site.config.json`:
 ```json
 {
   "siteUrl": "https://USERNAME.github.io/voice10",
-  "apiBaseUrl": "https://NAMA-PROJECT.vercel.app",
-  "turnstileSiteKey": "0x4AAAA...site-key-publik"
+  "apiBaseUrl": "https://NAMA-PROJECT.vercel.app"
 }
 ```
 Lalu jalankan `npm run build` dan commit folder `docs/`.
@@ -96,7 +94,7 @@ Tidak memakai Node.js di komputer? Pakai **Opsi B** di langkah 4: build berjalan
 
 ### 4. Aktifkan GitHub Pages (pilih salah satu)
 - **Opsi A (paling sederhana):** Settings → Pages → *Deploy from a branch* → `main` → `/docs`. Setiap kali `data/voices.json` diubah, jalankan `npm run build` lalu commit `docs/`.
-- **Opsi B (otomatis):** Settings → Pages → Source: *GitHub Actions*. Di Settings → Secrets and variables → Actions → **Variables**, buat `DEPLOY_WITH_ACTIONS=true`, `SITE_URL`, `API_BASE_URL`, dan `TURNSTILE_SITE_KEY`. Workflow `pages.yml` akan menjalankan tes, build, dan deploy di setiap push, jadi Anda bisa mengedit `voices.json` langsung di GitHub.
+- **Opsi B (otomatis, opsional):** Settings → Pages → Source: *GitHub Actions*. Butuh file `.github/workflows/pages.yml` di repo — push file workflow memerlukan token GitHub dengan scope `workflow`. Di Settings → Secrets and variables → Actions → **Variables**, buat `DEPLOY_WITH_ACTIONS=true`, `SITE_URL`, `API_BASE_URL`. Workflow akan menjalankan tes, build, dan deploy di setiap push.
 
 Selesai. Buka `https://USERNAME.github.io/voice10/` dan coba buat suara.
 
@@ -110,30 +108,23 @@ Repo boleh publik karena **tidak ada rahasia di dalam kode**. Semua rahasia hany
 
 | Nilai | Rahasia? | Disimpan di |
 |---|---|---|
-| `ELEVENLABS_API_KEY`, `TURNSTILE_SECRET_KEY`, `IP_HASH_SALT`, token Upstash | **Ya** | Vercel → Environment Variables (Production) |
-| `apiBaseUrl`, `turnstileSiteKey`, `siteUrl` | Tidak (memang terlihat di browser) | `site.config.json` / repository variables |
+| `ELEVENLABS_API_KEY`, `IP_HASH_SALT`, token Upstash | **Ya** | Vercel → Environment Variables (Production) |
+| `apiBaseUrl`, `siteUrl` | Tidak (memang terlihat di browser) | `site.config.json` / repository variables |
 
 > Jangan pernah commit file `.env`. File itu sudah ada di `.gitignore`.
 
 ### Kenapa "hanya dari URL GitHub Pages saya" butuh beberapa lapis
 
-Request ke API dikirim dari **browser pengunjung**, bukan dari server GitHub. Header `Origin` dari browser bisa dipercaya, tetapi script atau curl bisa memalsukannya. Karena itu Voice10 memakai lima lapis:
+Request ke API dikirim dari **browser pengunjung**, bukan dari server GitHub. Header `Origin` dari browser bisa dipercaya, tetapi script atau curl bisa memalsukannya. Karena itu Voice10 memakai empat lapis:
 
 | Lapis | Yang dicegah | Pengaturan |
 |---|---|---|
 | 1. `ALLOWED_ORIGINS` | Situs lain memanggil API dari browser pengunjungnya | `https://USERNAME.github.io` (Origin tidak memuat path, jadi `/soundtext` tidak ditulis) |
-| 2. **Cloudflare Turnstile** | Script/curl/bot yang memalsukan Origin. Token hanya dibuat widget di hostname Anda, berlaku 5 menit, sekali pakai, dan diverifikasi server | `TURNSTILE_SECRET_KEY` (Vercel) + `turnstileSiteKey` (frontend) |
-| 3. Rate limit per IP | Satu orang menghabiskan kuota | `DAILY_LIMIT`, `BURST_LIMIT_PER_MINUTE` + Upstash |
-| 4. Batas global | Banyak IP sekaligus | `GLOBAL_DAILY_LIMIT` |
-| 5. API key ElevenLabs terbatas | Kerugian jika key bocor | Scope + credit limit di ElevenLabs |
+| 2. Rate limit per IP | Satu orang menghabiskan kuota | `DAILY_LIMIT`, `BURST_LIMIT_PER_MINUTE` + Upstash |
+| 3. Batas global | Banyak IP sekaligus | `GLOBAL_DAILY_LIMIT` |
+| 4. API key ElevenLabs terbatas | Kerugian jika key bocor | Scope + credit limit di ElevenLabs |
 
-### Mengaktifkan Turnstile (gratis)
-1. dash.cloudflare.com → **Turnstile → Add widget**. Hostname: `USERNAME.github.io`. Mode: **Managed**.
-2. **Site key** (publik) → `site.config.json` → `turnstileSiteKey`, lalu `npm run build` (atau repository variable `TURNSTILE_SITE_KEY` bila memakai Opsi B).
-3. **Secret key** → Vercel env `TURNSTILE_SECRET_KEY` (Production) → Redeploy.
-4. Cek `https://NAMA-PROJECT.vercel.app/api/health`: harus `"botCheck": "turnstile"`, `"originLock": true`, dan `warnings` kosong.
-
-Widget tidak terlihat oleh pengunjung biasa. Cloudflare baru menampilkan kotak verifikasi jika lalu lintasnya mencurigakan. Untuk uji lokal, pakai kunci uji Cloudflare: site key `1x00000000000000000000AA` dan secret `1x0000000000000000000000000000000AA`. **Jangan** pakai kunci uji di produksi; `/api/health` akan memberi peringatan.
+> **Penting:** karena tidak ada Turnstile, script/curl yang mengirim `Origin` palsu tetap bisa memanggil API. Batasnya adalah rate limit di Upstash dan **credit limit bulanan di ElevenLabs** — isi credit limit itu, karena itulah pengaman terakhir.
 
 ### API key ElevenLabs khusus Voice10
 Di elevenlabs.io → Settings → API Keys, buat key baru khusus situs ini:
@@ -145,17 +136,13 @@ Di elevenlabs.io → Settings → API Keys, buat key baru khusus situs ini:
 - **Git Fork Protection** (Settings → Security) biarkan **aktif**. Pull request dari fork tidak bisa deploy dengan env Anda tanpa persetujuan.
 - Ingin Vercel sama sekali tidak terhubung ke repo publik? Deploy dari komputer: `npx vercel --prod` (env tetap diatur di dashboard Vercel).
 
-### Uji dari terminal (harus ditolak)
+### Uji dari terminal
 ```bash
 # Tanpa Origin → 403 ORIGIN_NOT_ALLOWED
 curl -i -X POST https://NAMA-PROJECT.vercel.app/api/generate \
   -H 'Content-Type: application/json' -d '{"voice":"finley-news-anchor","text":"tes"}'
-
-# Origin dipalsukan, tanpa token Turnstile → 403 BOT_CHECK_FAILED
-curl -i -X POST https://NAMA-PROJECT.vercel.app/api/generate \
-  -H 'Origin: https://USERNAME.github.io' \
-  -H 'Content-Type: application/json' -d '{"voice":"finley-news-anchor","text":"tes"}'
 ```
+> Script/curl yang mengirim `Origin` palsu tetap bisa memanggil API (tidak ada Turnstile). Batasnya: `DAILY_LIMIT` + `GLOBAL_DAILY_LIMIT` di Upstash dan **credit limit** di ElevenLabs.
 
 `/api/preview`, `/api/quota`, dan `/api/health` sengaja tetap publik karena tidak memakai kredit ElevenLabs.
 
@@ -183,7 +170,7 @@ kredit per hari maksimum ≈ GLOBAL_DAILY_LIMIT × 30
 GLOBAL_DAILY_LIMIT=200  →  ±6.000 kredit/hari  →  ±180.000 kredit/bulan
 ```
 
-Sesuaikan `GLOBAL_DAILY_LIMIT` dengan kredit bulanan paket Anda. Model `eleven_flash_v2_5` (set `ELEVENLABS_MODEL_ID`) memakai kredit per karakter lebih sedikit dan tetap mendukung Indonesia & Melayu. Cek harga terbaru di halaman pricing ElevenLabs. Preview lewat `/api/preview` **tidak** memakai kredit; membuat 183 preview statis dengan `npm run previews` memakai ±9.000 kredit satu kali.
+Sesuaikan `GLOBAL_DAILY_LIMIT` dengan kredit bulanan paket Anda. Model `eleven_flash_v2_5` (set `ELEVENLABS_MODEL_ID`) memakai kredit per karakter lebih sedikit dan tetap mendukung Indonesia & Melayu. Cek harga terbaru di halaman pricing ElevenLabs. Preview lewat `/api/preview` **tidak** memakai kredit; membuat 174 preview statis (58 suara × 3 bahasa) dengan `npm run previews` memakai ±8.700 kredit satu kali.
 
 ## Keamanan (sesuai blueprint)
 
@@ -195,7 +182,6 @@ Sesuaikan `GLOBAL_DAILY_LIMIT` dengan kredit bulanan paket Anda. Model `eleven_f
 | Rate limiting per IP | Maks 3 generate/menit (`BURST_LIMIT_PER_MINUTE`) |
 | Batas harian | 5/hari per IP (`DAILY_LIMIT`), reset 00.00 WIB (`RESET_TIMEZONE`), plus `GLOBAL_DAILY_LIMIT` |
 | Whitelist Voice ID | Browser hanya mengirim **id karakter**; server mengambil `voiceId` & setelan dari `voices.json` |
-| Anti-bot | Cloudflare Turnstile diverifikasi server (hostname + action + sekali pakai) |
 | Lainnya | CORS `ALLOWED_ORIGINS`, hanya `Content-Type: application/json`, IP disimpan sebagai hash bergaram, kuota dikembalikan bila ElevenLabs gagal, timeout 25 detik, error ElevenLabs tidak diteruskan mentah ke browser |
 
 ## Mengelola katalog (`data/voices.json`)
@@ -229,7 +215,7 @@ Tombol putar mencari `src/previews/{bahasa}/{id}.mp3` sesuai bahasa yang dipilih
 
 ```bash
 npm run previews -- --dry-run      # rencana + perkiraan kredit, tanpa memanggil API
-npm run previews                   # 183 file (61 suara × 3 bahasa), ±9.000 kredit, cukup sekali
+npm run previews                   # 174 file (58 suara × 3 bahasa), ±8.700 kredit, cukup sekali
 npm run previews -- --lang ms      # hanya bahasa tertentu (bisa id,ms)
 npm run previews -- --voice finley-news-anchor --force   # buat ulang satu suara
 npm run build                      # lalu commit folder src/previews dan docs
@@ -242,7 +228,7 @@ API key dibaca dari `.env` atau environment variable `ELEVENLABS_API_KEY`. File 
 ```bash
 npm run build     # generate docs/
 npm run dev       # http://localhost:3000 (tanpa API key = audio tiruan)
-npm test          # 24 tes backend (tanpa jaringan, tidak memakai kredit)
+npm test          # 19 tes backend (tanpa jaringan, tidak memakai kredit)
 npm run voices:check
 ```
 
@@ -251,8 +237,8 @@ Jika `ELEVENLABS_API_KEY` sudah terpasang sebagai environment variable Windows/s
 ## Sebelum go-live
 
 - [ ] Baca dan sesuaikan teks `/terms/` dan `/privacy/` di `scripts/lib/content.mjs` (masih berupa templat umum).
-- [ ] `/api/health` tanpa warning (`botCheck: turnstile`, `originLock: true`).
-- [ ] Dua perintah curl di bagian keamanan sama-sama mendapat 403.
+- [ ] `/api/health` tanpa warning (`originLock: true`).
+- [ ] Perintah curl di bagian keamanan (tanpa Origin) mendapat 403.
 - [ ] API key ElevenLabs punya scope terbatas dan credit limit.
 - [ ] `npm run voices:check` dengan API key menunjukkan semua Voice ID ditemukan.
 - [ ] Submit `https://USERNAME.github.io/voice10/sitemap.xml` ke Google Search Console.
@@ -263,7 +249,6 @@ Jika `ELEVENLABS_API_KEY` sudah terpasang sebagai environment variable Windows/s
 |---|---|
 | "The generator is offline right now." | `apiBaseUrl` kosong di `site.config.json` (lalu build ulang) |
 | "The server does not accept requests from this website." | Domain GitHub Pages belum ada di `ALLOWED_ORIGINS` |
-| "The security check failed. Reload the page and try again." | `turnstileSiteKey` dan `TURNSTILE_SECRET_KEY` bukan pasangan widget yang sama, atau hostname widget belum `USERNAME.github.io` |
 | "The voice service is not set up yet." | `ELEVENLABS_API_KEY` kosong/salah, atau belum redeploy setelah mengisi env |
 | "This voice is not available at ElevenLabs right now." | Voice ID tidak bisa diakses akun Anda (paket gratis / suara dihapus). Jalankan `npm run voices:check` |
 | "No Indonesian sample yet. Playing the original ElevenLabs sample instead." | File `src/previews/id/…` belum ada. Jalankan `npm run previews` lalu build ulang |

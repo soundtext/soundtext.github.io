@@ -77,7 +77,6 @@
     <!-- Tidak ada placeholder: pengunjung wajib mengetik teksnya sendiri. -->
     <textarea id="studio-text" class="textarea" rows="3" maxlength="300" spellcheck="true" autocomplete="off" aria-describedby="studio-count studio-status" data-text></textarea>
   </div>
-  <div class="studio__ts" data-turnstile></div>
   <button type="button" class="btn btn--primary btn--lg btn--block" data-generate>Generate</button>
   <p class="studio__status" id="studio-status" role="status" aria-live="polite" data-status></p>
   <div class="studio__result" data-result hidden>
@@ -94,15 +93,15 @@
         <h2 class="card__title">Samples</h2>
         <ul class="samples" role="list">
           <li class="samples__row">
-            <button type="button" class="play play--sm" data-play data-voice="callum-dramatic" data-play-lang="id" aria-pressed="false" aria-label="Play Indonesian sample"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
+            <button type="button" class="play play--sm" data-play data-voice="callum-dramatic" data-play-lang="id" data-src-id="../../previews/id/callum-dramatic.mp3" aria-pressed="false" aria-label="Play Indonesian sample"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
             <a class="samples__lang" href="../../languages/indonesian/">Indonesian</a>
             <span class="samples__text" lang="id">Jangan menoleh. Dia sudah berdiri di belakangmu.</span>
           </li><li class="samples__row">
-            <button type="button" class="play play--sm" data-play data-voice="callum-dramatic" data-play-lang="en" aria-pressed="false" aria-label="Play English sample"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
+            <button type="button" class="play play--sm" data-play data-voice="callum-dramatic" data-play-lang="en" data-src-en="../../previews/en/callum-dramatic.mp3" aria-pressed="false" aria-label="Play English sample"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
             <a class="samples__lang" href="../../languages/english/">English</a>
             <span class="samples__text" lang="en">Don&#39;t turn around. It&#39;s already standing behind you.</span>
           </li><li class="samples__row">
-            <button type="button" class="play play--sm" data-play data-voice="callum-dramatic" data-play-lang="ms" aria-pressed="false" aria-label="Play Malay sample"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
+            <button type="button" class="play play--sm" data-play data-voice="callum-dramatic" data-play-lang="ms" data-src-ms="../../previews/ms/callum-dramatic.mp3" aria-pressed="false" aria-label="Play Malay sample"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
             <a class="samples__lang" href="../../languages/malay/">Malay</a>
             <span class="samples__text" lang="ms">Jangan toleh. Dia sudah berdiri di belakang awak.</span>
           </li>
@@ -114,7 +113,7 @@
         <h2 class="card__title">ElevenLabs settings</h2>
         <dl class="specs">
           <div><dt>Voice</dt><dd>Callum</dd></div>
-          <div><dt>Voice ID</dt><dd><code>fs2OqxduwXgp9foh2xjK</code><button type="button" class="icon-btn" data-copy="fs2OqxduwXgp9foh2xjK" aria-label="Copy voice ID"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></dd></div>
+          <div><dt>Voice ID</dt><dd><code>5OSluWlAJntR1KG2pWaB</code><button type="button" class="icon-btn" data-copy="5OSluWlAJntR1KG2pWaB" aria-label="Copy voice ID"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></dd></div>
           <div><dt>Stability</dt><dd>0.40</dd></div>
           <div><dt>Similarity</dt><dd>0.75</dd></div>
           <div><dt>Style exaggeration</dt><dd>0.55</dd></div>

@@ -20,7 +20,6 @@ const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 // Override lewat environment (berguna di Vercel/CI): SITE_URL, API_BASE_URL
 if (process.env.SITE_URL) config.siteUrl = process.env.SITE_URL;
 if (process.env.API_BASE_URL !== undefined && process.env.API_BASE_URL !== '') config.apiBaseUrl = process.env.API_BASE_URL;
-if (process.env.TURNSTILE_SITE_KEY) config.turnstileSiteKey = process.env.TURNSTILE_SITE_KEY;
 
 const { errors, warnings } = validateCatalog(data);
 if (errors.length) {
@@ -59,7 +58,6 @@ writeFileSync(join(OUT, '.nojekyll'), '');
 const runtime = {
   siteName: config.siteName,
   apiBaseUrl: (config.apiBaseUrl || '').replace(/\/+$/, ''),
-  turnstileSiteKey: config.turnstileSiteKey || '',
   maxWords: config.maxWords,
   maxChars: config.maxChars,
   dailyLimit: config.dailyLimit,
@@ -76,5 +74,4 @@ console.log(`✔ ${htmlCount} halaman HTML + ${site.pages.length - htmlCount} fi
 console.log(`  Preview per bahasa: ${ready}/${expected} file MP3.`);
 for (const w of [...warnings, ...site.warnings]) console.warn(`  ⚠ ${w}`);
 if (ready < expected) console.warn(`  ⚠ ${expected - ready} preview belum ada: tombol putar memakai contoh resmi ElevenLabs (bahasa Inggris) lewat /api/preview. Jalankan npm run previews.`);
-if (!runtime.turnstileSiteKey) console.warn('  ⚠ turnstileSiteKey kosong: generator berjalan tanpa verifikasi Turnstile.');
 if (!runtime.apiBaseUrl) console.warn('  ⚠ apiBaseUrl kosong: generator hanya berfungsi jika situs disajikan dari domain Vercel yang sama.');

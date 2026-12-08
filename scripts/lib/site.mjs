@@ -363,7 +363,6 @@ ${jsonld.map(ldScript).join('\n')}
     <!-- Tidak ada placeholder: pengunjung wajib mengetik teksnya sendiri. -->
     <textarea id="studio-text" class="textarea" rows="3" maxlength="${config.maxChars * 2}" spellcheck="true" autocomplete="off" aria-describedby="studio-count studio-status" data-text></textarea>
   </div>
-  <div class="studio__ts" data-turnstile></div>
   <button type="button" class="btn btn--primary btn--lg btn--block" data-generate>Generate</button>
   <p class="studio__status" id="studio-status" role="status" aria-live="polite" data-status></p>
   <div class="studio__result" data-result hidden>

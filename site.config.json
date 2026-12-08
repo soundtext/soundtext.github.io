@@ -8,7 +8,6 @@
   "androidAppUrl": "https://play.google.com/store/apps/details?id=com.karinov.soundoftext",
   "siteUrl": "https://soundtext.github.io",
   "apiBaseUrl": "https://voice10.vercel.app",
-  "turnstileSiteKey": "",
   "adsenseClient": "ca-pub-9340211986472309",
   "maxWords": 5,
   "maxChars": 150,

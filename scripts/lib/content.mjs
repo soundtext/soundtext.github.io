@@ -136,5 +136,5 @@ export const PRIVACY = `
 <h2>Cookies and analytics</h2>
 <p>{brand} Voice10 does not require an account, email address, or login, and runs no first-party tracking analytics.</p>
 <h2>Third parties</h2>
-<p>ElevenLabs processes your text under its own privacy policy. The {brand} Voice10 API runs on Vercel, and the quota counter is stored with Upstash. When enabled, Cloudflare Turnstile checks that requests come from a real browser. Questions can be sent to <a href="mailto:{contactEmail}">{contactEmail}</a> or via <a href="{helpUrl}" rel="noopener">{helpHost}</a>.</p>
+<p>ElevenLabs processes your text under its own privacy policy. The {brand} Voice10 API runs on Vercel, and the quota counter is stored with Upstash. Questions can be sent to <a href="mailto:{contactEmail}">{contactEmail}</a> or via <a href="{helpUrl}" rel="noopener">{helpHost}</a>.</p>
 `;

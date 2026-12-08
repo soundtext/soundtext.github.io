@@ -2,7 +2,7 @@
 
 /*
  * POST /api/generate
- * Body: { "voice": "<id karakter>", "text": "maksimal 5 kata", "turnstileToken": "<token, bila Turnstile aktif>" }
+ * Body: { "voice": "<id karakter>", "text": "maksimal 5 kata" }
  * Sukses: audio/mpeg (MP3) + header X-Quota-Limit / X-Quota-Remaining / X-Quota-Reset
  * Gagal : JSON { ok:false, error:{ code, message } }
  */
@@ -13,7 +13,6 @@ const { validateText } = require('./_lib/text');
 const { applyCors, sendError, readJsonBody, getClientIp, hashIp } = require('./_lib/http');
 const { consume } = require('./_lib/ratelimit');
 const { synthesize, mapUpstreamError } = require('./_lib/elevenlabs');
-const { verifyTurnstile } = require('./_lib/turnstile');
 const mockAudio = require('./_lib/mock-audio');
 
 function quotaHeaders(rl) {
@@ -72,16 +71,6 @@ module.exports = async function handler(req, res) {
   }
 
   const ip = getClientIp(req);
-
-  // Bukti bahwa request berasal dari widget di situs Anda (bukan script/curl).
-  const human = await verifyTurnstile(cfg, body.turnstileToken, ip);
-  if (!human.ok) {
-    if (human.code === 'BOT_CHECK_UNAVAILABLE') {
-      console.error('[voice10] turnstile unavailable:', human.reason);
-      return sendError(res, 503, human.code, 'The security check is unavailable. Please try again in a moment.');
-    }
-    return sendError(res, 403, human.code, 'The security check failed. Reload the page and try again.');
-  }
 
   const ipHash = hashIp(ip, cfg.ipSalt);
   let rl;
