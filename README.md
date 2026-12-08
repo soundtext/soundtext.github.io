@@ -170,7 +170,7 @@ kredit per hari maksimum ≈ GLOBAL_DAILY_LIMIT × 30
 GLOBAL_DAILY_LIMIT=200  →  ±6.000 kredit/hari  →  ±180.000 kredit/bulan
 ```
 
-Sesuaikan `GLOBAL_DAILY_LIMIT` dengan kredit bulanan paket Anda. Model `eleven_flash_v2_5` (set `ELEVENLABS_MODEL_ID`) memakai kredit per karakter lebih sedikit dan tetap mendukung Indonesia & Melayu. Cek harga terbaru di halaman pricing ElevenLabs. Preview lewat `/api/preview` **tidak** memakai kredit; membuat 174 preview statis (58 suara × 3 bahasa) dengan `npm run previews` memakai ±8.700 kredit satu kali.
+Sesuaikan `GLOBAL_DAILY_LIMIT` dengan kredit bulanan paket Anda. Model `eleven_flash_v2_5` (set `ELEVENLABS_MODEL_ID`) memakai kredit per karakter lebih sedikit dan tetap mendukung Indonesia & Melayu. Cek harga terbaru di halaman pricing ElevenLabs. Preview lewat `/api/preview` **tidak** memakai kredit; membuat 183 preview statis (61 suara × 3 bahasa) dengan `npm run previews` memakai ±9.000 kredit satu kali.
 
 ## Keamanan (sesuai blueprint)
 
@@ -215,7 +215,7 @@ Tombol putar mencari `src/previews/{bahasa}/{id}.mp3` sesuai bahasa yang dipilih
 
 ```bash
 npm run previews -- --dry-run      # rencana + perkiraan kredit, tanpa memanggil API
-npm run previews                   # 174 file (58 suara × 3 bahasa), ±8.700 kredit, cukup sekali
+npm run previews                   # 183 file (61 suara × 3 bahasa), ±9.000 kredit, cukup sekali
 npm run previews -- --lang ms      # hanya bahasa tertentu (bisa id,ms)
 npm run previews -- --voice finley-news-anchor --force   # buat ulang satu suara
 npm run build                      # lalu commit folder src/previews dan docs
